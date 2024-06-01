@@ -45,3 +45,7 @@ HQ-AD | 192.168.100.2/26 | HQ
 <br> Настройка будет выглядеть следующим образом:<br>
 <img width="624" alt="Снимок экрана 2024-06-01 в 19 06 17" src="https://github.com/sozornins/demo2024/assets/171429764/16b660c3-1b56-4fed-8af7-8a662ddd534e">
 <br>Вводим команду systemctl restart networking<br>
+<br> Проверяем, что всё настроилось: <br>
+<img width="628" alt="Снимок экрана 2024-06-01 в 19 09 35" src="https://github.com/sozornins/demo2024/assets/171429764/3282d562-15a1-44b8-b4bb-692efcc42309">
+<br>Пробуем достучаться до ISP и интернета:<br>
+<img width="546" alt="Снимок экрана 2024-06-01 в 19 10 17" src="https://github.com/sozornins/demo2024/assets/171429764/1b1f22c5-fff8-43c7-bc65-275467f138b7">
