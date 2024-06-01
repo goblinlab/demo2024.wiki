@@ -233,4 +233,9 @@ HQ-AD | 192.168.100.2/26 | HQ
 <img width="636" alt="Снимок экрана 2024-06-01 в 21 06 08" src="https://github.com/sozornins/demo2024/assets/171429764/fbc47ff5-9673-4ce8-9d03-bd13661c4877">
 <br>где:<br>
 <br>192.168.100.1 - IPv4 адрес HQ-R;<br>
+<br>Запускаем и добавляем в автозагрузку службу chronyd:<br>
+<img width="626" alt="Снимок экрана 2024-06-01 в 21 07 52" src="https://github.com/sozornins/demo2024/assets/171429764/a667885d-40cb-480b-b380-d89980a2aeef">
+<br>Проверяем:<br>
+<img width="628" alt="Снимок экрана 2024-06-01 в 21 08 48" src="https://github.com/sozornins/demo2024/assets/171429764/59174034-e501-437e-ad41-17d0a0fc88a6">
+<br>
 
