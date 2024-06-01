@@ -49,3 +49,16 @@ HQ-AD | 192.168.100.2/26 | HQ
 <img width="628" alt="Снимок экрана 2024-06-01 в 19 09 35" src="https://github.com/sozornins/demo2024/assets/171429764/3282d562-15a1-44b8-b4bb-692efcc42309">
 <br>Пробуем достучаться до ISP и интернета:<br>
 <img width="546" alt="Снимок экрана 2024-06-01 в 19 10 17" src="https://github.com/sozornins/demo2024/assets/171429764/1b1f22c5-fff8-43c7-bc65-275467f138b7">
+<br> Далее настроим NAT. Вводим команду nano /etc/nftables.conf <br>
+<br>И заполняем файл следующим образом:<br>
+<img width="624" alt="Снимок экрана 2024-06-01 в 19 12 01" src="https://github.com/sozornins/demo2024/assets/171429764/3cfa040b-4546-424a-ad62-ca40d71d397d">
+<br>Следующий шаг – перезапустить службу и добавить её в автозагрузку. Для этого вводим команду: systemctl enable nftables && systemctl restart nftables <br>
+При желании, можно ещё проверить статус службы. Если всё получилось успешно – вывод будет такой же, как на скриншоте<br>
+<img width="625" alt="Снимок экрана 2024-06-01 в 19 13 08" src="https://github.com/sozornins/demo2024/assets/171429764/7ac57b46-9fb7-4d3a-8f08-559a4664f50e">
+<br>Теперь необходимо настроить пересылку пакетов. Вводим команду nano /etc/sysctl.conf и убираем знак комментария напротив двух строк: 
+<br>
+<img width="625" alt="Снимок экрана 2024-06-01 в 19 14 24" src="https://github.com/sozornins/demo2024/assets/171429764/05b7d51f-c4fb-4edf-94cb-38d83f82eec0">
+<br>Необходимо установить утилиту для реализации динамической адресации. Вводим команды: apt update && apt install frr -y<br>
+Вводим команду nano /etc/frr/daemons и включаем поддержку для IPv4 и IPv6:<br>
+Меняем только первые две строчки:<br>
+<img width="627" alt="Снимок экрана 2024-06-01 в 19 15 48" src="https://github.com/sozornins/demo2024/assets/171429764/c1ce1a32-d5cc-40ba-aedf-f3b9b50e5f8f">
