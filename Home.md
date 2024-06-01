@@ -86,3 +86,17 @@ HQ-AD | 192.168.100.2/26 | HQ
 <br>Следующий шаг – перезапустить службу и добавить её в автозагрузку. Для этого вводим команду: systemctl enable nftables && systemctl restart nftables<br>
 <br>Проверяем с помощью команды статус<br>
 <img width="622" alt="Снимок экрана 2024-06-01 в 19 31 53" src="https://github.com/sozornins/demo2024/assets/171429764/6afb2135-210d-4455-84af-d1d8656b07c6">
+<br>Теперь необходимо настроить пересылку пакетов. Вводим команду nano /etc/sysctl.conf и убираем знак комментария напротив двух строк: <br>
+<img width="620" alt="Снимок экрана 2024-06-01 в 19 33 10" src="https://github.com/sozornins/demo2024/assets/171429764/201ef16f-cae6-425b-93b3-1c9b1f3758d3">
+<br>Необходимо установить утилиту для реализации динамической адресации. Вводим команды: apt update && apt install frr -y <br>
+<br>Вводим команду nano /etc/frr/daemons и включаем поддержку для IPv4 и IPv6:<br>
+<br>Должно получиться вот так:<br>
+<img width="627" alt="Снимок экрана 2024-06-01 в 19 34 22" src="https://github.com/sozornins/demo2024/assets/171429764/12cd4c4e-c8f8-4b63-83cd-fcf8629c0b4f">
+<br>Делаем вот так: <br>
+<img width="629" alt="Снимок экрана 2024-06-01 в 19 35 04" src="https://github.com/sozornins/demo2024/assets/171429764/9b3eefe2-01e1-4c5c-abba-e1dd624bdf21">
+<br>Теперь необходимо настроить саму маршрутизацию. Заходим в утилиту frr с помощью команды vtysh <br>
+<br>Последовательно вводим команды со скриншотов:<br>
+<img width="560" alt="Снимок экрана 2024-06-01 в 19 36 04" src="https://github.com/sozornins/demo2024/assets/171429764/37e890f6-f101-4486-87e7-67cbfe615a7c">
+<br>Пока что настройка этого роутера закончена.<br>
+<br>На этой же виртуальной машине вводим команды ping, вывод должен быть следующим:<br>
+<img width="555" alt="Снимок экрана 2024-06-01 в 19 36 58" src="https://github.com/sozornins/demo2024/assets/171429764/f2969f79-8cd2-42bb-8942-a335b2f534d2">
