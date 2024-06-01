@@ -109,6 +109,26 @@ HQ-AD | 192.168.100.2/26 | HQ
 <br>Команды для установки пакетов (ssh, dnsmasq, без chrony):<br>
 <img width="623" alt="Снимок экрана 2024-06-01 в 19 43 46" src="https://github.com/sozornins/demo2024/assets/171429764/64cb45bd-ad8a-424a-8c22-d5927865c8f1">
 <br>Вторую машину (HQ-SRV), пробуем настроить по аналогии (добавляем вторую сетевую карту – назначаем соединение IPS-HQ, ставим адрес 11.11.11.12, шлюз – 11.11.11.1), устанавливаем те же пакеты (ssh, днс, хрони), после установки пакетов – стираем настройку интерфейса и переходим к следующему шагу.<br>
-
-
-##Настройка HQ-R
+## Настройка HQ-R
+<br>Вводим команду apt install isc-dhcp-server<br>
+<br>Вводим команду nano /etc/init.d/isc-dhcp-server<br>
+<br>В файл записываем строчку, выделенную красным:<br>
+<img width="620" alt="Снимок экрана 2024-06-01 в 19 47 19" src="https://github.com/sozornins/demo2024/assets/171429764/33ae216e-75df-4533-bbce-5e6514f38ec1">
+<br>Вводим команду nano /etc/dhcp/dhcpd.conf<br>
+<br>В открывшемся фашз йле вносим следующую настройку:<br>
+<img width="545" alt="Снимок экрана 2024-06-01 в 19 48 44" src="https://github.com/sozornins/demo2024/assets/171429764/3c1a19d3-33ac-4e36-baf3-9fc8a5b1a70f">
+<br>То, что подчеркнуто красным – мак адрес сетевки сервера, его нужно посмотреть в настройках и внести (будет отличаться от того, что на скриншоте). Также обрати внимание на netmask и range. У тебя в задании они будут другие (смотри таблицу)<br>
+<br>После этого вводим команду systemctl restart isc-dhcp-server.service и systemctl status isc-dhcp-server.service<br>
+<br>Если видим что процесс выделен зеленым, запущенный (running)и всего два предупреждения (warning), то всё ок. Если всё красное – ищем опечатки. <br>
+<br>Теперь на виртуальной машине HQ-SRV заходим в файл nano /etc/network/interfaces<br>
+<br>Настраиваем интерфейс следующим образом:<br>
+<img width="623" alt="Снимок экрана 2024-06-01 в 19 59 47" src="https://github.com/sozornins/demo2024/assets/171429764/db3197d7-45a7-4bb3-a111-a8214f13c3f4">
+<br>Вводим команду systemctl restart networking <br>
+<br>ip a<br>
+<br>Вывод должен быть следующим:<br>
+<img width="503" alt="Снимок экрана 2024-06-01 в 20 00 54" src="https://github.com/sozornins/demo2024/assets/171429764/fb03a8a3-4773-4fda-baa7-d4b5c82a862d">
+<br>И, не выходя из машины, меняем ей имя: <br>
+<img width="632" alt="Снимок экрана 2024-06-01 в 20 01 27" src="https://github.com/sozornins/demo2024/assets/171429764/a1fca0ab-6dfc-4e3a-be46-b60276c5531c">
+<br>Далее создаём необходимых пользователей:<br>
+<img width="641" alt="Снимок экрана 2024-06-01 в 20 03 06" src="https://github.com/sozornins/demo2024/assets/171429764/4eb1421f-7d9d-4649-959f-76eb2efaf65f">
+<img width="646" alt="Снимок экрана 2024-06-01 в 20 03 32" src="https://github.com/sozornins/demo2024/assets/171429764/02715507-7b6b-4e35-8e1e-c5262c6a3fad">
