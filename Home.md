@@ -192,6 +192,24 @@ HQ-AD | 192.168.100.2/26 | HQ
 <img width="625" alt="Снимок экрана 2024-06-01 в 20 46 20" src="https://github.com/sozornins/demo2024/assets/171429764/4880b111-089a-4b18-82a1-69776145412f">
 <br>Следующий шаг – перезапустить службу и добавить её в автозагрузку. Для этого вводим команду: systemctl enable nftables && systemctl restart nftable<br>
 <br>При желании, можно ещё проверить статус службы. Если всё получилось успешно – вывод будет такой же, как на скриншоте<br>
-<br>Проверяем на BR-R:
+<br>Проверяем на BR-R:<br>
 <img width="627" alt="Снимок экрана 2024-06-01 в 20 50 08" src="https://github.com/sozornins/demo2024/assets/171429764/dfdd6107-c99f-4c8b-8243-4cdb90475f2f">
-## DNSMASQ на HQ-SRV 
+## DNSMASQ на HQ-SRV
+<br>Открываем конфигурационный файл dnsmasq<br>
+<img width="315" alt="Снимок экрана 2024-06-01 в 20 52 10" src="https://github.com/sozornins/demo2024/assets/171429764/6002dba0-fa16-4d4b-8283-3575b2bb220f">
+<br>В самом конце (чтобы быстрее до него добраться нажимаем ctrl+end) добавляем следующее<br>
+<img width="438" alt="Снимок экрана 2024-06-01 в 20 52 49" src="https://github.com/sozornins/demo2024/assets/171429764/f6674b9b-6742-4c74-85e2-352a84275d0a">
+<br>Теперь открываем скрипт-инициализации сервиса dnsmasq<br>
+<img width="307" alt="Снимок экрана 2024-06-01 в 20 53 27" src="https://github.com/sozornins/demo2024/assets/171429764/095807db-b05d-407c-aedb-7e26f88ee33f">
+<br>с ищем строчку DNSMASQ_OPTS<br>
+<img width="565" alt="Снимок экрана 2024-06-01 в 20 54 09" src="https://github.com/sozornins/demo2024/assets/171429764/8d6e6e81-3eb7-4748-8a2b-6d0d222ebf1e">
+<br>Сохраняем, выходим из конфигурационного файла и перезагружаем сервис dnsmasq<br>
+<img width="398" alt="Снимок экрана 2024-06-01 в 20 55 47" src="https://github.com/sozornins/demo2024/assets/171429764/81cb0215-e6f2-4f2f-b74b-eaa9eab60dbb">
+<br>Проверяем работу<br>
+<img width="455" alt="Снимок экрана 2024-06-01 в 20 56 21" src="https://github.com/sozornins/demo2024/assets/171429764/e950be96-a819-4d07-9aee-5ebc9ce60d1e">
+<br>Теперь на каждой виртуальной машине (HQ-R, BR-R, BR-R SRV, CLI) заходим в файл /etc/resolv.conf и пишем следующее:<br>
+<img width="322" alt="Снимок экрана 2024-06-01 в 20 56 58" src="https://github.com/sozornins/demo2024/assets/171429764/317d66d5-00a0-4d4b-8e14-148f068e416d">
+## Настройка NTP сервера на HQ-R
+<br>apt install -y chrony<br>
+<br>Приводим конфигурационный файл Chrony к следующему виду:<br>
+<img width="630" alt="Снимок экрана 2024-06-01 в 20 58 37" src="https://github.com/sozornins/demo2024/assets/171429764/47f3c981-bf7d-436c-ae2f-ce5e8f3bd026">
