@@ -1,0 +1,47 @@
+
+## Топология сети
+![](https://private-user-images.githubusercontent.com/170707279/333490136-10e5478f-9e5a-4f3a-9774-76e2ecfd74c3.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MTcyNDk1MDYsIm5iZiI6MTcxNzI0OTIwNiwicGF0aCI6Ii8xNzA3MDcyNzkvMzMzNDkwMTM2LTEwZTU0NzhmLTllNWEtNGYzYS05Nzc0LTc2ZTJlY2ZkNzRjMy5wbmc_WC1BbXotQWxnb3JpdGhtPUFXUzQtSE1BQy1TSEEyNTYmWC1BbXotQ3JlZGVudGlhbD1BS0lBVkNPRFlMU0E1M1BRSzRaQSUyRjIwMjQwNjAxJTJGdXMtZWFzdC0xJTJGczMlMkZhd3M0X3JlcXVlc3QmWC1BbXotRGF0ZT0yMDI0MDYwMVQxMzQwMDZaJlgtQW16LUV4cGlyZXM9MzAwJlgtQW16LVNpZ25hdHVyZT05YmMyY2Q4ZWVkNDdlYjk2YjliZWQ0ODhkMWU3OTk4MjBjMWIwNDQzZmRiYzYxNzI0OTUwODQxNWE0NDEwOTkzJlgtQW16LVNpZ25lZEhlYWRlcnM9aG9zdCZhY3Rvcl9pZD0wJmtleV9pZD0wJnJlcG9faWQ9MCJ9.OvtYJli5ODH4obyElemoUI0_OAAlZxh_bQ2McBXNXak)
+## Таблица имен
+
+Имя устройства | IPv4 | NIC
+-- | -- | --
+ISP | DHCP | INTERNET
+  | 11.11.11.1/24 | ISP-HQ
+  | 22.22.22.1/24 | ISP-BR
+  | 33.33.33.1/24 | ISP-CLI
+  |   |  
+CLI | 33.33.33.33/24 | ISP-CLI
+  | 44.44.44.2/24 | CLI-HQ-R
+  | DHCP | INTERNET
+  |   |  
+HQ-R | 11.11.11.11/24 | ISP-HQ
+  | 192.168.100.1/26 | HQ-SQ-SRV
+  | 44.44.44.1/24 | CLI-HQ
+  | 172.16.100.1/24 | TUNNEL
+  |   |  
+HQ-SRV | 192.168.100.2/26 | HQ-HQ-SRV
+  | DHCP | 
+  |   |  
+BR-R | 22.22.22.22/24 | ISP-BR
+  | 192.168.200.1/28 | BR-BR-SRV
+  | 172.16.100.2/24 | TUNNEL
+  |   |  
+BR-SRV | 192.168.200.2/28 | BR-BR-SRV
+  |   |  
+HQ-CLI | 192.168.100.5/26 (DHCP) | HQ
+  |   |  
+HQ-AD | 192.168.100.2/26 | HQ
+
+## Маски
+<img width="703" alt="Снимок экрана 2024-06-01 в 18 58 01" src="https://github.com/sozornins/demo2024/assets/171429764/5647c15a-38c5-49f3-a341-d38b69aeda11">
+
+## Настройка на HQ-R
+<img width="625" alt="Снимок экрана 2024-06-01 в 19 01 57" src="https://github.com/sozornins/demo2024/assets/171429764/2fdf05a0-c84a-46d8-842f-42b4ac6fe3fb">
+<br>Вводим команду ip a, смотрим на мак-адреса:<br>
+<img width="600" alt="Снимок экрана 2024-06-01 в 19 03 00" src="https://github.com/sozornins/demo2024/assets/171429764/c834abd4-ec4a-467f-b4d8-963546d80b3f">
+<br>У этой карты совпадает адрес с интерфейсом ens18. Соответственно, на этот интерфейс ставим адрес, соответствующий подключению, указанному в bridge.<br>
+После того, как получилось сопоставить какой карте какой адрес назначить, переходим в настройку адресов:<br>
+<img width="417" alt="Снимок экрана 2024-06-01 в 19 05 21" src="https://github.com/sozornins/demo2024/assets/171429764/9dd08f8d-7f91-4273-bf3c-c344b0d3e46d">
+<br> Настройка будет выглядеть следующим образом:<br>
+<img width="624" alt="Снимок экрана 2024-06-01 в 19 06 17" src="https://github.com/sozornins/demo2024/assets/171429764/16b660c3-1b56-4fed-8af7-8a662ddd534e">
+<br>Вводим команду systemctl restart networking<br>
