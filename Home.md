@@ -185,3 +185,8 @@ HQ-AD | 192.168.100.2/26 | HQ
 <img width="625" alt="Снимок экрана 2024-06-01 в 20 41 13" src="https://github.com/sozornins/demo2024/assets/171429764/f7a0ac11-b258-469a-b04e-8f5667f25ae0">
 <br>Делаем то же самое на другой машине (BR-R).<br>
 
+## SSH на HR-SRV
+<br>Меняем порт на тот, что в задании и ниже дописываем запреты <br>
+<img width="633" alt="Снимок экрана 2024-06-01 в 20 45 34" src="https://github.com/sozornins/demo2024/assets/171429764/ebf9a265-f77d-417a-839f-add5ab694ae5">
+<br>Правим nftables (вместо 11.11.11.2 ставим 11.11.11.11). Учитываем. порт по заданию <br>
+<img width="625" alt="Снимок экрана 2024-06-01 в 20 46 20" src="https://github.com/sozornins/demo2024/assets/171429764/4880b111-089a-4b18-82a1-69776145412f">
