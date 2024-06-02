@@ -188,6 +188,8 @@ HQ-AD | 192.168.100.2/26 | HQ
 ## SSH на HR-SRV
 <br>Меняем порт на тот, что в задании и ниже дописываем запреты (/etc/ssh/sshd_config) <br>
 <img width="633" alt="Снимок экрана 2024-06-01 в 20 45 34" src="https://github.com/sozornins/demo2024/assets/171429764/ebf9a265-f77d-417a-839f-add5ab694ae5">
+<br> Поправить файл nano /etc/hosts.allow
+<img width="880" alt="Снимок экрана 2024-06-02 в 21 42 34" src="https://github.com/sozornins/demo2024/assets/171429764/ebf96627-7d4a-44a9-a8c4-3add5172cb24">
 <br>Правим nftables на HQ-R. Учитываем. порт по заданию <br>
 ![photo1717346108](https://github.com/sozornins/demo2024/assets/171429764/a0b32dd0-770d-495a-a66b-0986d91a52e2)
 <br>Следующий шаг – перезапустить службу и добавить её в автозагрузку. Для этого вводим команду: systemctl enable nftables && systemctl restart nftable<br>
