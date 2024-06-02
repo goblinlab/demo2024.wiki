@@ -189,7 +189,7 @@ HQ-AD | 192.168.100.2/26 | HQ
 <br>Меняем порт на тот, что в задании и ниже дописываем запреты (/etc/ssh/sshd_config) <br>
 <img width="633" alt="Снимок экрана 2024-06-01 в 20 45 34" src="https://github.com/sozornins/demo2024/assets/171429764/ebf9a265-f77d-417a-839f-add5ab694ae5">
 <br>Правим nftables на HQ-R (вместо 11.11.11.2 ставим 11.11.11.11). Учитываем. порт по заданию <br>
-<img width="625" alt="Снимок экрана 2024-06-01 в 20 46 20" src="https://github.com/sozornins/demo2024/assets/171429764/4880b111-089a-4b18-82a1-69776145412f">
+![photo1717346108](https://github.com/sozornins/demo2024/assets/171429764/a0b32dd0-770d-495a-a66b-0986d91a52e2)
 <br>Следующий шаг – перезапустить службу и добавить её в автозагрузку. Для этого вводим команду: systemctl enable nftables && systemctl restart nftable<br>
 <br>При желании, можно ещё проверить статус службы. Если всё получилось успешно – вывод будет такой же, как на скриншоте<br>
 <br>Проверяем на BR-R:<br>
