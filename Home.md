@@ -238,3 +238,5 @@ HQ-AD | 192.168.100.2/26 | HQ
 <br>Проверяем:<br>
 <img width="628" alt="Снимок экрана 2024-06-01 в 21 08 48" src="https://github.com/sozornins/demo2024/assets/171429764/59174034-e501-437e-ad41-17d0a0fc88a6">
 <br>
+<br>
+[Отчет.docx](https://github.com/user-attachments/files/15524537/default.docx)
