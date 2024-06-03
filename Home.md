@@ -223,7 +223,7 @@ HQ-AD | 192.168.100.2/26 | HQ
 <br>Запускаем и добавляем в автозагрузку службу chronyd: И не забываем рестартать сервис<br>
 <img width="627" alt="Снимок экрана 2024-06-01 в 21 01 09" src="https://github.com/sozornins/demo2024/assets/171429764/586932be-8eb7-4ebf-9f30-23cc77118aeb">
 <br>Проверяем <br>
-<img width="898" alt="Снимок экрана 2024-06-02 в 22 01 31" src="https://github.com/goblinlab/demo2024/assets/171429764/16eec822-74c3-4666-b1f2-5383ae533f3c">
+<img width="902" alt="Снимок экрана 2024-06-03 в 21 47 43" src="https://github.com/goblinlab/demo2024/assets/171429764/8446f98a-66d8-4813-ad42-3de4845f7933">
 <br>Настроим московский часовой пояс (UTC +3)<br>
 <br>timedatectl set-timezone Europe/Moscow<br>
 <img width="620" alt="Снимок экрана 2024-06-01 в 21 03 31" src="https://github.com/sozornins/demo2024/assets/171429764/a10d4abb-65f4-43be-920c-75fe3e4c3c34">
