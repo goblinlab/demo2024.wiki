@@ -240,4 +240,12 @@ HQ-AD | 192.168.100.2/26 | HQ
 <img width="628" alt="Снимок экрана 2024-06-01 в 21 08 48" src="https://github.com/sozornins/demo2024/assets/171429764/59174034-e501-437e-ad41-17d0a0fc88a6">
 <br>
 <br>
+<br>Для CLI команды для ввода времени немного другие <br>
+<img width="462" alt="Снимок экрана 2024-06-03 в 22 09 55" src="https://github.com/goblinlab/demo2024/assets/171429764/c3602494-56c1-44f1-8a5b-160600cbc7a7">
+<br>
+<img width="455" alt="Снимок экрана 2024-06-03 в 22 10 17" src="https://github.com/goblinlab/demo2024/assets/171429764/22fde5e1-d373-432a-ac1a-9a98ae5ca0ee">
+
 [Отчет.docx](https://github.com/user-attachments/files/15524537/default.docx)
+<br> Запасной nftables для hq-r для ssh<br>
+<img width="899" alt="Снимок экрана 2024-06-03 в 22 13 36" src="https://github.com/goblinlab/demo2024/assets/171429764/be3e70ef-e7a1-48d2-ab44-8ad4699f497d">
+
