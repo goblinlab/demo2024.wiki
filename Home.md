@@ -222,11 +222,8 @@ HQ-AD | 192.168.100.2/26 | HQ
 <br>allow - кому разрешается подключаться к серверу и запрашивать время: чтобы не перечеслять все используемые в задании IPv4 и IPv6 сети, используется 0/0 и ::/0; (закомментированный блок писать не надо, как пример описание всех используемых в задании сетей) <br>
 <br>Запускаем и добавляем в автозагрузку службу chronyd: И не забываем рестартать сервис<br>
 <img width="627" alt="Снимок экрана 2024-06-01 в 21 01 09" src="https://github.com/sozornins/demo2024/assets/171429764/586932be-8eb7-4ebf-9f30-23cc77118aeb">
-<br>Проверяем <br>
+<br>Проверяем и настраиваем московский часовой пояс timedatectl set-timezone Europe/Moscow <br>
 <img width="902" alt="Снимок экрана 2024-06-03 в 21 47 43" src="https://github.com/goblinlab/demo2024/assets/171429764/8446f98a-66d8-4813-ad42-3de4845f7933">
-<br>Настроим московский часовой пояс (UTC +3)<br>
-<br>timedatectl set-timezone Europe/Moscow<br>
-<img width="620" alt="Снимок экрана 2024-06-01 в 21 03 31" src="https://github.com/sozornins/demo2024/assets/171429764/a10d4abb-65f4-43be-920c-75fe3e4c3c34">
 <br><br>Настройка NTP клиентов на примере HQ-SRV<br>
 <br>Настроим московский часовой пояс (UTC +3):<br>
 <br>timedatectl set-timezone Europe/Moscow<br>
