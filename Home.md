@@ -79,7 +79,8 @@ HQ-AD | 192.168.100.2/26 | HQ
 <img width="627" alt="Снимок экрана 2024-06-01 в 19 28 28" src="https://github.com/sozornins/demo2024/assets/171429764/b6dd7540-e695-41f0-9801-8f2118ebd31a">
 <br>Переходим в файл nano /etc/network/interfaces <br>
 <br>Заполняем следующим образом(не забывая про ip a и сопоставить интерфейсы с подключениями):<br>
-<img width="592" alt="Снимок экрана 2024-06-01 в 19 29 28" src="https://github.com/sozornins/demo2024/assets/171429764/8bb27526-3ba6-4681-84da-14b98c7cb1d9">
+<img width="905" alt="Снимок экрана 2024-06-03 в 22 42 52" src="https://github.com/goblinlab/demo2024/assets/171429764/9905cf03-0355-4f47-842c-b4f02390888d">
+
 <br>После настройки вводим systemctl restart networking и проверяем через ip a то, что все адреса установились.<br>
 <br>Теперь вводим nano /etc/nftables.conf и настраиваем файл следующим образом:<br>
 <img width="596" alt="Снимок экрана 2024-06-01 в 19 30 25" src="https://github.com/sozornins/demo2024/assets/171429764/84cc761f-77d7-4176-bf5b-108c3ef75461">
